@@ -121,11 +121,11 @@ def main():          # Funcion principal que controla el flujo del programa
     lista_torneo = []
 
     # estructura repetitiva principal del programa
-    while True
+    while True:
         mostrar_menu()
         opcion = input("Seleccione una opcion (1-5): ").strip()
 
-        if opcion == '1'
+        if opcion == '1':
             registrar_equipo(lista_torneo)
         elif opcion == '2':
             cargar_resultado(lista_torneo)
@@ -133,11 +133,11 @@ def main():          # Funcion principal que controla el flujo del programa
             mostrar_tabla(lista_torneo)
         elif opcion == '4':
             mostrar_estadisticas(lista_torneo)
-        elis opcion == '5':
+        elif opcion == '5':
             print("Simulacion Finalizada")
             break
         else:
             print("Opcion invalida. Ingrese un numero del 1 al 5.")
 # punto de entrada del programa
-if __name__ = "__main__":
+if __name__ == "__main__":
     main()
