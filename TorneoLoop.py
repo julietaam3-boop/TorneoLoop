@@ -12,7 +12,7 @@ def registrar_equipo(lista_torneo):             #funcion que registra un nuevo e
         print("Error: El nombre del equipo no puede estar vacio.")
         return
 
-    for equipo in torneo:            #ciclo para verificar si el equipo ya existe
+    for equipo in lista_torneo:            #ciclo para verificar si el equipo ya existe
         if equipo["nombre"] == nombre:
             print("Error: El equipo ya se encuentra registrado")
             return
@@ -28,7 +28,7 @@ def registrar_equipo(lista_torneo):             #funcion que registra un nuevo e
     }
 
     lista_torneo.append(nuevo_equipo)          #agrega a la lista de Torneo
-    print("Equipo '{nombre}' registrado con exito")
+    print(f"Equipo '{nombre}' registrado con exito")
 
 def buscar_equipo(lista_torneo, nombre):             #funcion auxiliar para encontrar un equipo en la lista
     for equipo in lista_torneo:
@@ -42,10 +42,10 @@ def cargar_resultado(lista_torneo):             #carga los goles de un partido y
         return
 
     equipo1_nombre = input("Ingrese el nombre del EQUIPO LOCAL: ").strip().upper()
-    equipo1 = buscar_equipo(lista.torneo, equipo1_nombre)
+    equipo1 = buscar_equipo(lista_torneo, equipo1_nombre)
 
     equipo2_nombre = input("Ingrese el nombre del EQUIPO VISITANTE: ").strip().upper()
-    equipo2 = buscar_equipo(lista.torneo, equipo2_nombre)
+    equipo2 = buscar_equipo(lista_torneo, equipo2_nombre)
 
     if not equipo1 or not equipo2:
         print("Error: Uno o ambos equipos no estan registrados.")
@@ -80,7 +80,7 @@ def cargar_resultado(lista_torneo):             #carga los goles de un partido y
     if goles1 > goles2:            #estructura condicional para determinar ganador y asignar puntos
         equipo1["puntos"] += 3
         print(f"Victoria para {equipo1_nombre}")
-    elis goles2 > goles1:
+    elif goles2 > goles1:
         equipo2["puntos"] += 3
         print(f"Victoria para {equipo2_nombre}")
     else:
@@ -93,7 +93,7 @@ def mostrar_tabla(lista_torneo):            #funcion que orndena y muestra la ta
         print("Todavia no hay equipos regsitrados en el torneo")
         return
 
-    torneo_ordenado = sorted(torneo, key=lambda x: (x["puntos"], x["diferencia_goles"]), reverse=True)
+    torneo_ordenado = sorted(lista_torneo, key=lambda x: (x["puntos"], x["diferencia_goles"]), reverse=True)
 
     print("Tabla de posiciones")
     print(f"{'Equipo':<15} | {'PTS':<3} | {'PJ':<2} | {'GF':<2} | {'GC':<2} | {'DG':<3}")
